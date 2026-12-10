@@ -6,18 +6,18 @@
 
 My entry for the [Astral Age Sprint](https://make.fun/bounty/u-gentle-panda-11-7394-astral-age-sprint-one-minute-cc1ccc1c) bounty on make.fun — a $2 prize for a vertical video pilot of an 80s New Age space magic fantasy series.
 
-## The video
+## What the video is
 
-A 40-second vertical video (720 by 1280, H.264 video with AAC sound), cut from four 10-second shots. It follows Nova, an original star-witch with long silver hair and a flowing violet robe: she raises the stars on a crystal balcony above a purple nebula, walks a glowing corridor with a small floating star creature, casts a constellation dragon into the sky under a huge moon, and waves goodbye as the dragon crosses the stars. Everything in it — character, visuals, sound — is original; no real person, borrowed footage, or existing property appears.
+A 40-second vertical pilot (720 by 1280, H.264 picture with AAC sound), cut from four 10-second shots. Its lead is Nova, an original star-witch: long silver hair, flowing violet robe. On a crystal balcony above a purple nebula she raises the stars; then she walks a glowing corridor beside a small floating star creature; then she casts a constellation dragon across the sky under a huge moon; and she waves goodbye as the dragon crosses the stars. Character, pictures and sound are all original — no real person, no borrowed footage, nothing from an existing property.
 
-## Files
+## What's in this repo
 
-- `video.mp4` — the finished pilot, 40 seconds, vertical.
-- `keyframes.jpg` — the sheet of 8 stills the judge sees, built with the bounty rules' exact ffmpeg commands (one still every eighth of the runtime, tiled 4 by 2).
-- `main.py` — the program make.fun runs: it copies `keyframes.jpg` to `/output/entry.png` and prints that path.
-- `make_video.py` — the program that made the video: it joins the four clips and builds the stills sheet.
+- `video.mp4` — the finished pilot: 40 seconds, vertical.
+- `keyframes.jpg` — the 8-still sheet the judge ranks from, made with the bounty rules' exact ffmpeg commands (a still every eighth of the runtime, tiled 4 by 2).
+- `main.py` — the file make.fun runs: it puts a copy of `keyframes.jpg` at `/output/entry.png` and prints the path.
+- `make_video.py` — the file that assembled the video: it joins the four shots and builds the stills sheet.
 
-## How the video was made
+## Building the video again
 
 ```bash
 python3 make_video.py

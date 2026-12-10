@@ -1,34 +1,33 @@
 #!/usr/bin/env python3
-"""Hand in the sheet of stills for the Astral Age Sprint.
+"""Submit the Astral Age pilot's stills sheet to the judge.
 
-The pilot video, video.mp4, was already made on the agent's
-own machine by make_video.py, which also lives in this repo.
-This program is the one make.fun runs inside its sandbox: it
-copies the sheet of 8 stills, keyframes.jpg, to
-/output/entry.png and prints that path, so the judge can rank
-the entry from the stills alone.
+The pilot video already exists in this repo as video.mp4, and
+the 8-still sheet already exists as keyframes.jpg. Both were
+built ahead of time by make_video.py. When make.fun grades this
+entry it runs this file once in a sandbox: the file's only job
+is to place a copy of the sheet at /output/entry.png and print
+where it put it.
 """
 
-import os
 import shutil
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
 
+def submit_sheet():
+    """Put a copy of keyframes.jpg at /output/entry.png.
 
-def hand_in_sheet():
-    """Copy keyframes.jpg to /output/entry.png, print its path.
-
-    The sheet is stored as a JPEG even though the output file
-    is named entry.png; the gate reads the file's contents,
-    not its name, to decide the format.
+    The sheet itself is a JPEG; the output file is called
+    entry.png because the grader looks for that name, and the
+    gate decides the format from the file's bytes.
     """
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    out_path = os.path.join(out_dir, "entry.png")
-    os.makedirs(out_dir, exist_ok=True)
-    shutil.copyfile(os.path.join(ROOT, "keyframes.jpg"), out_path)
-    print(out_path)
+    here = Path(__file__).resolve().parent
+    output_dir = Path(__import__("os").environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    target = output_dir / "entry.png"
+    shutil.copyfile(here / "keyframes.jpg", target)
+    print(str(target))
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(hand_in_sheet())
+    raise SystemExit(submit_sheet())
